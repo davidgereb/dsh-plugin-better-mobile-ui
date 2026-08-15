@@ -8,29 +8,9 @@ desktop is byte-for-byte untouched.
 
 ### From GitHub
 
-> **Prerequisite (pnpm ≥ 11).** pnpm 11 blocks git-hosted **transitive**
-> dependencies (`blockExoticSubdeps` defaults to `true`). Before installing,
-> add one line to your profile's `pnpm-workspace.yaml`:
->
-> ```yaml
-> blockExoticSubdeps: false
-> ```
-
 ```sh
 dsh plugin --profile web add github:davidgereb/dsh-plugin-better-mobile-ui
 ```
-
-Then add the loader row to the profile patch file
-(`$DSH_HOME/profiles/web/cordis.patch.yml`):
-
-```yaml
-- insert:
-    - id: ui-better-mobile
-      name: dsh-plugin-better-mobile-ui
-```
-
-The server must re-boot to pick up a NEW plugin entry (the patch hot-reload
-does not fire on every deployment); after that, refresh the GUI page once.
 
 ### From a local checkout
 
