@@ -4,10 +4,6 @@ A **dsh web** client plugin that makes the GUI usable on phones/tablets
 (viewport ≤ 768px by default). It only activates in the mobile media query —
 desktop is byte-for-byte untouched.
 
-> **Compatibility.** Tested against **dsh `0.1.0-rc.6`** on Node.js
-> **v24.19.0** (dsh web profile). Older or newer dsh releases may change the
-> internals this plugin hooks into — check the changelog before upgrading.
-
 ## Install
 
 ### From GitHub
@@ -159,6 +155,10 @@ overrides the mobile breakpoint (default 768). Read once at apply time.
 * Remove the `ui-better-mobile` row from `cordis.patch.yml`.
 * `dsh plugin --profile web rm dsh-plugin-better-mobile-ui`
 * Restart the dsh server (new-entry removal needs a boot) and refresh the page.
+
+> **Compatibility.** Tested against **dsh `0.1.0-rc.6`** on Node.js
+> **v24.19.0** (dsh web profile). Older or newer dsh releases may change the
+> internals this plugin hooks into — check the changelog before upgrading.
 
 ---
 
