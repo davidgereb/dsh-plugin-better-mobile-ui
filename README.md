@@ -1,5 +1,10 @@
 # dsh-plugin-better-mobile-ui
 
+> **⚠️ AI-generated, provided as-is.** This project was written with the
+> assistance of an AI. It is provided **AS IS** without warranty of any kind,
+> express or implied. The author cannot be held responsible for any damage,
+> data loss, or misbehaviour that results from using it. Use at your own risk.
+
 A **dsh web** client plugin that makes the GUI usable on phones/tablets
 (viewport ≤ 768px by default). It only activates in the mobile media query —
 desktop is byte-for-byte untouched.
