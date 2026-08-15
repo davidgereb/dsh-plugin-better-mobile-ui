@@ -1,13 +1,42 @@
 # dsh-plugin-better-mobile-ui
 
-> **⚠️ AI-generated, provided as-is.** This project was written with the
-> assistance of an AI. It is provided **AS IS** without warranty of any kind,
-> express or implied. The author cannot be held responsible for any damage,
-> data loss, or misbehaviour that results from using it. Use at your own risk.
-
 A **dsh web** client plugin that makes the GUI usable on phones/tablets
 (viewport ≤ 768px by default). It only activates in the mobile media query —
 desktop is byte-for-byte untouched.
+
+> **Compatibility.** Tested against **dsh `0.1.0-rc.6`** on Node.js
+> **v24.19.0** (dsh web profile). Older or newer dsh releases may change the
+> internals this plugin hooks into — check the changelog before upgrading.
+
+## Install
+
+### From GitHub
+
+```sh
+dsh plugin --profile web add github:davidgereb/dsh-plugin-better-mobile-ui
+```
+
+Then add the loader row to the profile patch file
+(`$DSH_HOME/profiles/web/cordis.patch.yml`):
+
+```yaml
+- insert:
+    - id: ui-better-mobile
+      name: dsh-plugin-better-mobile-ui
+```
+
+The server must re-boot to pick up a NEW plugin entry (the patch hot-reload
+does not fire on every deployment); after that, refresh the GUI page once.
+
+### From a local checkout
+
+```sh
+# 1. build
+node scripts/build-client.js
+# 2. make the package resolvable by the profile
+dsh plugin --profile web link /path/to/dsh-plugin-better-mobile-ui
+# 3. register the loader row in cordis.patch.yml (see above)
+```
 
 ## What it fixes
 
@@ -99,36 +128,6 @@ dsh-plugin-better-mobile-ui/
 * Settings "page" mode widens the drawer column to `100vw` (no transform
   ancestors, so the modal's absolute positioning just fills the viewport).
 
-## Install
-
-### From GitHub
-
-```sh
-dsh plugin --profile web add github:davidgereb/dsh-plugin-better-mobile-ui
-```
-
-Then add the loader row to the profile patch file
-(`$DSH_HOME/profiles/web/cordis.patch.yml`):
-
-```yaml
-- insert:
-    - id: ui-better-mobile
-      name: dsh-plugin-better-mobile-ui
-```
-
-The server must re-boot to pick up a NEW plugin entry (the patch hot-reload
-does not fire on every deployment); after that, refresh the GUI page once.
-
-### From a local checkout
-
-```sh
-# 1. build
-node scripts/build-client.js
-# 2. make the package resolvable by the profile
-dsh plugin --profile web link /path/to/dsh-plugin-better-mobile-ui
-# 3. register the loader row in cordis.patch.yml (see above)
-```
-
 ## Verify
 
 1. Open the dsh web GUI on a narrow window (or device emulation ≤ 768px) and
@@ -160,3 +159,10 @@ overrides the mobile breakpoint (default 768). Read once at apply time.
 * Remove the `ui-better-mobile` row from `cordis.patch.yml`.
 * `dsh plugin --profile web rm dsh-plugin-better-mobile-ui`
 * Restart the dsh server (new-entry removal needs a boot) and refresh the page.
+
+---
+
+> **⚠️ AI-generated, provided as-is.** This project was written with the
+> assistance of an AI. It is provided **AS IS** without warranty of any kind,
+> express or implied. The author cannot be held responsible for any damage,
+> data loss, or misbehaviour that results from using it. Use at your own risk.
