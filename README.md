@@ -8,8 +8,17 @@ desktop is byte-for-byte untouched.
 
 ### From GitHub
 
+One block — installs the plugin and registers the loader row:
+
 ```sh
 dsh plugin --profile web add github:davidgereb/dsh-plugin-better-mobile-ui
+PATCH="${DSH_HOME:-$HOME/.dsh}/profiles/web/cordis.patch.yml"
+grep -q "name: dsh-plugin-better-mobile-ui" "$PATCH" 2>/dev/null || cat >> "$PATCH" <<'EOF'
+
+- insert:
+    - id: ui-better-mobile
+      name: dsh-plugin-better-mobile-ui
+EOF
 ```
 
 ### From a local checkout
